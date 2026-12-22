@@ -11,6 +11,9 @@ Download the zip from the [Releases page](../../releases). This repository holds
 releases, installer scripts and the install guide; it does not contain the
 game's source code.
 
+> **Notice:** tested only with the **Steam version** of Dead Space (2008). Other
+> editions, including EA, may not work.
+
 ## Current state
 
 - The game runs at about **68 fps** on Quest 3. Optimization is still in progress.
@@ -31,8 +34,8 @@ The intro and other video files are not used.
   turned on. Other headsets have not been tested.
 - A PC with a USB cable. The one-click installer runs on Windows and downloads
   adb if it is missing; manual installation needs `adb` on any OS.
-- Your own PC copy of Dead Space (2008): Steam or EA. Only its DATA folders are
-  copied; the game program is included in the app.
+- Your own Steam copy of Dead Space (2008). Only its DATA folders are copied;
+  the game program is included in the app.
 - About 9 GB of free space on the headset for the whole game.
 
 ## Install
@@ -49,7 +52,7 @@ use the copies inside the release zip.
 3. Double-click `install.bat`. It finds your Steam copy, installs the app and
    copies the game data (about 9 GB, this takes a while).
 
-   **EA or another edition:** copy `install.bat` and the `files` folder into the
+   **Another edition (untested):** copy `install.bat` and the `files` folder into the
    game folder (the one with `global_assets`), then run `install.bat` there.
 
 4. In the headset open **Library > Unknown Sources > Dead Space VR**. The first
