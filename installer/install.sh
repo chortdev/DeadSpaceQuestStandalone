@@ -35,7 +35,7 @@ find_game() {
 
 # Files of the release zip sit in files/ next to this script.
 data=$here/files
-for f in DeadSpaceVR.apk engine.env source_mode quest-caps.json settings.txt shadercache; do
+for f in DeadSpaceVR.apk engine.env source_mode quest-caps.json settings.txt ds1_vr_settings.ini shadercache; do
     [ -e "$data/$f" ] || die "files/$f is missing. Extract the whole zip again."
 done
 command -v adb >/dev/null || die 'adb not found. Install it (Debian/Ubuntu: sudo apt install adb).'
@@ -94,6 +94,9 @@ for d in "${folders[@]}"; do q push --sync "$game/$d" "$drive/"; done
 q push --sync "$data/shadercache" "$files/"
 settings="$user/AppData/Local/Electronic Arts/Dead Space/settings.txt"
 q shell "[ -f '$settings' ]" || q push "$data/settings.txt" "$settings"
+
+# Calibration of the wrist gauges, hands and inventory. An existing file is the player's own.
+q shell "[ -f $files/ds1_vr_settings.ini ]" || q push "$data/ds1_vr_settings.ini" "$files/ds1_vr_settings.ini"
 
 echo 'Checking the copy...'
 for d in "${folders[@]}"; do

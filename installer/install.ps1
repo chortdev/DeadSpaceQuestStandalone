@@ -64,7 +64,7 @@ function Wait-Quest {
 }
 
 try {
-    foreach ($f in 'DeadSpaceVR.apk', 'engine.env', 'source_mode', 'quest-caps.json', 'settings.txt', 'shadercache') {
+    foreach ($f in 'DeadSpaceVR.apk', 'engine.env', 'source_mode', 'quest-caps.json', 'settings.txt', 'ds1_vr_settings.ini', 'shadercache') {
         if (-not (Test-Path -LiteralPath "$PSScriptRoot\$f")) { throw "files\$f is missing. Extract the whole zip again." }
     }
     New-Item -ItemType Directory -Force $Work | Out-Null
@@ -125,6 +125,9 @@ try {
     Quest push --sync "$PSScriptRoot\shadercache" "$Files/"
     $settings = "$User/AppData/Local/Electronic Arts/Dead Space/settings.txt"
     if (-not (QuestHas "[ -f '$settings' ]")) { Quest push "$PSScriptRoot\settings.txt" $settings }
+
+    # Calibration of the wrist gauges, hands and inventory. An existing file is the player's own.
+    if (-not (QuestHas "[ -f $Files/ds1_vr_settings.ini ]")) { Quest push "$PSScriptRoot\ds1_vr_settings.ini" "$Files/ds1_vr_settings.ini" }
 
     Write-Host 'Checking the copy...'
     foreach ($d in $Folders) {

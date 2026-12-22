@@ -78,7 +78,7 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-0.1.2/DeadSpaceVR-0.1.2"   # extracted release folder
+ZIP="$HOME/Downloads/DeadSpaceVR-0.1.3/DeadSpaceVR-0.1.3"   # extracted release folder
 GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
@@ -116,6 +116,7 @@ FOLDERS="audiostreams frontend frontend_global_assets global_assets loading_scre
    adb push --sync "$ZIP/files/shadercache" "$FILES/"
    SETTINGS="$DRIVE/users/chort/AppData/Local/Electronic Arts/Dead Space/settings.txt"
    adb shell "[ -f '$SETTINGS' ]" || adb push "$ZIP/files/settings.txt" "$SETTINGS"
+   adb shell "[ -f $FILES/ds1_vr_settings.ini ]" || adb push "$ZIP/files/ds1_vr_settings.ini" "$FILES/ds1_vr_settings.ini"
    for f in quest-caps.json engine.env source_mode; do adb push "$ZIP/files/$f" "$FILES/$f"; done
    ```
 
