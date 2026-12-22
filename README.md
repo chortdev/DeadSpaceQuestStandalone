@@ -27,7 +27,8 @@ other video files are not used.
 ## Install
 
 Each release is one zip file with the app, the settings and the installer.
-The installer scripts are also in [`installer/`](installer/).
+The installer scripts are also in [`installer/`](installer/) for reference;
+use the copies inside the release zip.
 
 1. Download the release zip and extract it on your PC.
 
