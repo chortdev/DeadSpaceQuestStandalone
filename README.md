@@ -60,10 +60,10 @@ use the copies inside the release zip.
    **Linux:** run `./install.sh` in the extracted folder instead. If it does not
    find the game, run `./install.sh "/path/to/Dead Space"`.
 
-   **macOS:** in Terminal, in the extracted folder, run
-   `bash install.sh "/path/to/Dead Space"` (you can drag the game folder into
-   the window to fill in the path). From the release after 0.1.3 you can also
-   right-click `install.command` and choose Open. Not yet tried on a real Mac.
+   **macOS:** right-click `install.command` and choose Open (a double-click works
+   after that). If it does not find the game, drag the game folder into the
+   window. Or run `bash install.sh "/path/to/Dead Space"` in Terminal. Not yet
+   tried on a real Mac.
 
 4. In the headset open **Library > Unknown Sources > Dead Space VR**. The first
    start is slower than later ones.
@@ -85,7 +85,7 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-0.1.3/DeadSpaceVR-0.1.3"   # extracted release folder
+ZIP="$HOME/Downloads/DeadSpaceVR-0.1.4/DeadSpaceVR-0.1.4"   # extracted release folder
 GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
