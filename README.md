@@ -33,7 +33,9 @@ The intro and other video files are not used.
 - Meta Quest 3 with [developer mode](https://developers.meta.com/horizon/documentation/native/android/mobile-device-setup/)
   turned on. Other headsets have not been tested.
 - A PC with a USB cable. There are installers for Windows (downloads adb if it
-  is missing) and Linux (needs `adb` installed, for example `sudo apt install adb`).
+  is missing) Linux and macOS
+  (both need `adb` installed: `sudo apt install adb`, or on a Mac
+  `brew install android-platform-tools`).
 - Your own Steam copy of Dead Space (2008). Only its DATA folders are copied;
   the game program is included in the app.
 - About 9 GB of free space on the headset for the whole game.
@@ -57,6 +59,10 @@ use the copies inside the release zip.
 
    **Linux:** run `./install.sh` in the extracted folder instead. If it does not
    find the game, run `./install.sh "/path/to/Dead Space"`.
+
+   **macOS:** run `bash install.sh` in the extracted folder from Terminal (drag the
+   game folder in if it asks). From the release after 0.1.3 you can also
+   right-click `install.command` and choose Open. Not yet tried on a real Mac.
 
 4. In the headset open **Library > Unknown Sources > Dead Space VR**. The first
    start is slower than later ones.

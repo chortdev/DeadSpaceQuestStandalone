@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Installs Dead Space VR on a Quest 3 from the DATA folders of your own game.
+# Linux and macOS (bash 3.2 or newer).
 # Usage: ./install.sh ["/path/to/Dead Space"]
 # Safe to run again: it continues an interrupted copy and never deletes saves.
 set -euo pipefail
@@ -22,7 +23,7 @@ find_game() {
     for lib in "$here/.." "$here/../.."; do
         [ -d "$lib/global_assets" ] && { (cd "$lib" && pwd); return; }
     done
-    for root in "$HOME/.steam/steam" "$HOME/.local/share/Steam" \
+    for root in "$HOME/Library/Application Support/Steam" "$HOME/.steam/steam" "$HOME/.local/share/Steam" \
                 "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam"; do
         [ -d "$root" ] || continue
         while IFS= read -r lib; do
@@ -38,10 +39,13 @@ data=$here/files
 for f in DeadSpaceVR.apk engine.env source_mode quest-caps.json settings.txt ds1_vr_settings.ini shadercache; do
     [ -e "$data/$f" ] || die "files/$f is missing. Extract the whole zip again."
 done
-command -v adb >/dev/null || die 'adb not found. Install it (Debian/Ubuntu: sudo apt install adb).'
+command -v adb >/dev/null || die 'adb not found. Install it (macOS: brew install android-platform-tools; Debian/Ubuntu: sudo apt install adb).'
 
 step '1/4 Finding your game'
-game=${1:-$(find_game)} || die 'Game not found. Run: ./install.sh "/path/to/Dead Space"'
+game=${1:-$(find_game || true)}
+# Without -r, a folder dragged into the terminal loses its backslashes.
+[ -n "$game" ] || [ ! -t 0 ] || read -p 'Game not found. Drag the "Dead Space" folder here and press Enter: ' game
+[ -n "$game" ] || die 'Game not found. Run: ./install.sh "/path/to/Dead Space"'
 for d in "${folders[@]}"; do
     [ -d "$game/$d" ] || die "Not a complete Dead Space data folder: '$game'. Missing: $d"
 done
