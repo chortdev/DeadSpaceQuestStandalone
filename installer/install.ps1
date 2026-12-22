@@ -1,5 +1,5 @@
 # Installs Dead Space VR on a Quest 3 from the DATA folders of the player's own
-# Steam copy. The APK already contains the game program.
+# game (Steam is found automatically; other editions: run from the game folder). The APK already contains the game program.
 # Safe to run again: it continues an interrupted copy and never deletes saves.
 param([string]$Game, [string]$Adb)
 $ErrorActionPreference = 'Stop'
@@ -19,6 +19,10 @@ function Quest { & $script:Adb -s $script:Serial @args; if ($LASTEXITCODE) { thr
 function QuestHas($test) { & $script:Adb -s $script:Serial shell $test | Out-Null; $LASTEXITCODE -eq 0 }
 
 function Find-Game {
+    # Zip contents, or the extracted zip folder, placed inside the game folder (any edition).
+    foreach ($dir in "$PSScriptRoot\..", "$PSScriptRoot\..\..") {
+        if (Test-Path -LiteralPath "$dir\global_assets") { return (Get-Item -LiteralPath $dir).FullName }
+    }
     $steam = (Get-ItemProperty 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).SteamPath
     if ($steam) {
         $libs = @($steam)
@@ -31,7 +35,7 @@ function Find-Game {
             if (Test-Path -LiteralPath "$dir\global_assets") { return (Get-Item -LiteralPath $dir).FullName }
         }
     }
-    (Read-Host 'Steam copy not found. Paste the path of the "Dead Space" folder').Trim('" ')
+    (Read-Host 'Game not found. Put install.bat and files\ into the game folder, or paste the path of the "Dead Space" folder').Trim('" ')
 }
 
 function Find-Adb {

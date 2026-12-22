@@ -5,6 +5,8 @@ if not exist "%~dp0files\install.ps1" (
   pause
   exit /b 1
 )
+rem A PowerShell 7 parent leaks its module path into Windows PowerShell and breaks Expand-Archive.
+set "PSModulePath="
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0files\install.ps1" %*
 set RC=%ERRORLEVEL%
 pause

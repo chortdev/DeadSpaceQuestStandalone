@@ -32,8 +32,8 @@ The intro and other video files are not used.
 
 - Meta Quest 3 with [developer mode](https://developers.meta.com/horizon/documentation/native/android/mobile-device-setup/)
   turned on. Other headsets have not been tested.
-- A PC with a USB cable. The one-click installer runs on Windows and downloads
-  adb if it is missing; manual installation needs `adb` on any OS.
+- A PC with a USB cable. There are installers for Windows (downloads adb if it
+  is missing) and Linux (needs `adb` installed, for example `sudo apt install adb`).
 - Your own Steam copy of Dead Space (2008). Only its DATA folders are copied;
   the game program is included in the app.
 - About 9 GB of free space on the headset for the whole game.
@@ -55,10 +55,13 @@ use the copies inside the release zip.
    **Another edition (untested):** copy `install.bat` and the `files` folder into the
    game folder (the one with `global_assets`), then run `install.bat` there.
 
+   **Linux:** run `./install.sh` in the extracted folder instead. If it does not
+   find the game, run `./install.sh "/path/to/Dead Space"`.
+
 4. In the headset open **Library > Unknown Sources > Dead Space VR**. The first
    start is slower than later ones.
 
-**Updating:** extract the new release and run `install.bat` again (or repeat
+**Updating:** extract the new release and run the installer again (or repeat
 the manual steps below). Do not uninstall the old app first, because that
 deletes the game data and your saves.
 
@@ -75,7 +78,7 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-0.1.1/DeadSpaceVR-0.1.1"   # extracted release folder
+ZIP="$HOME/Downloads/DeadSpaceVR-0.1.2/DeadSpaceVR-0.1.2"   # extracted release folder
 GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
