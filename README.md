@@ -11,8 +11,19 @@ Download the zip from the [Releases page](../../releases). This repository holds
 releases, installer scripts and the install guide; it does not contain the
 game's source code.
 
-**Status:** early version. Only Chapter 1 has been played so far. The intro and
-other video files are not used.
+## Current state
+
+- The game runs at about **68 fps** on Quest 3. Optimization is still in progress.
+- There is **no VR settings menu** for now.
+
+**Planned:**
+
+- rework of how saves, the store and the workbench are used;
+- manual reload;
+- more testing of zero gravity, and of the whole game through to the end. So far
+  only Chapter 1 has been played.
+
+The intro and other video files are not used.
 
 ## What you need
 
@@ -20,8 +31,8 @@ other video files are not used.
   turned on. Other headsets have not been tested.
 - A PC with a USB cable. The one-click installer runs on Windows and downloads
   adb if it is missing; manual installation needs `adb` on any OS.
-- Your own Steam copy of Dead Space (2008). Other editions have not been tested.
-  Only its DATA folders are copied; the game program is included in the app.
+- Your own PC copy of Dead Space (2008): Steam or EA. Only its DATA folders are
+  copied; the game program is included in the app.
 - About 9 GB of free space on the headset for the whole game.
 
 ## Install
@@ -37,6 +48,9 @@ use the copies inside the release zip.
 
 3. Double-click `install.bat`. It finds your Steam copy, installs the app and
    copies the game data (about 9 GB, this takes a while).
+
+   **EA or another edition:** copy `install.bat` and the `files` folder into the
+   game folder (the one with `global_assets`), then run `install.bat` there.
 
 4. In the headset open **Library > Unknown Sources > Dead Space VR**. The first
    start is slower than later ones.
@@ -58,8 +72,8 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-0.1.0/DeadSpaceVR-0.1.0"   # extracted release folder
-GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your Steam copy
+ZIP="$HOME/Downloads/DeadSpaceVR-0.1.1/DeadSpaceVR-0.1.1"   # extracted release folder
+GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
 FOLDERS="audiostreams frontend frontend_global_assets global_assets loading_screen text text_assets ch01_flt ch02_med ch03_eng ch04_brg ch05_med ch06_hyd ch07_min ch08_brg ch09_mil ch10_crw ch11_flt ch12_col"
@@ -132,7 +146,7 @@ Do not copy `Dead Space.exe`, `scripts` or `movies` from the Steam folder.
 | **Grip** near the gun | Hold the gun with two hands |
 | **X** (hold) | Show the way to the objective |
 | **Y** | Map |
-| **Menu button** (hold 1 second) | VR Options |
+| **Menu button** (tap) | Pause |
 
 Press **both sticks** together to pause.
 
@@ -149,16 +163,6 @@ Press **both sticks** together to pause.
 - **Health and stasis:** shown on your wrist and hand.
 - **Zero gravity:** aim at a surface and pull the left trigger to jump to it.
 - **Mounted cannon:** move your hand to aim and pull the trigger. No grip needed.
-
-## VR Options
-
-Hold the left Menu button for one second. The most useful settings:
-
-- **Calibrate hands:** if the hands do not match your real ones.
-- **Menu distance** and **Menu width:** size and place of flat menus.
-- **Melee gesture** and **Stomp gesture:** turn them off if they trigger by
-  accident.
-- **Manual reload:** reload with your hands instead of the button.
 
 ## If something goes wrong
 
