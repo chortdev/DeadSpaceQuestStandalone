@@ -7,9 +7,9 @@ Unofficial fan project, not affiliated with or endorsed by Electronic Arts.
 Dead Space belongs to its owners. **You need your own copy of the PC game.**
 The game data files are not included and will not be provided.
 
-> **No download yet.** Builds will appear on the Releases page.
-> This repository holds releases, installer scripts and the install guide; it
-> does not contain the game's source code.
+Download the zip from the [Releases page](../../releases). This repository holds
+releases, installer scripts and the install guide; it does not contain the
+game's source code.
 
 **Status:** early version. Only Chapter 1 has been played so far. The intro and
 other video files are not used.
@@ -58,7 +58,7 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-1.0/DeadSpaceVR-1.0"   # extracted release folder
+ZIP="$HOME/Downloads/DeadSpaceVR-0.1.0/DeadSpaceVR-0.1.0"   # extracted release folder
 GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your Steam copy
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
