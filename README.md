@@ -60,8 +60,9 @@ use the copies inside the release zip.
    **Linux:** run `./install.sh` in the extracted folder instead. If it does not
    find the game, run `./install.sh "/path/to/Dead Space"`.
 
-   **macOS:** run `bash install.sh` in the extracted folder from Terminal (drag the
-   game folder in if it asks). From the release after 0.1.3 you can also
+   **macOS:** in Terminal, in the extracted folder, run
+   `bash install.sh "/path/to/Dead Space"` (you can drag the game folder into
+   the window to fill in the path). From the release after 0.1.3 you can also
    right-click `install.command` and choose Open. Not yet tried on a real Mac.
 
 4. In the headset open **Library > Unknown Sources > Dead Space VR**. The first
