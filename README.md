@@ -107,7 +107,7 @@ Press **both sticks** together to pause.
 - **Inventory:** put your left hand next to the left side of your head and
   squeeze the grip. Do it again to close. It does not open while you aim.
 - **Melee:** swing either hand.
-- **Stomp:** look down and push your hand down fast.
+- **Stomp:** look down and push both hands down fast together.
 - **Grabbed by an enemy:** shake both controllers.
 - **Doors, saves, shops and benches:** touch them with your hand, or press A.
 - **Menus:** point the beam from your hand and pull the trigger. In flat menus,
