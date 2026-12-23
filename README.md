@@ -17,13 +17,14 @@ game's source code.
 
 ## Current state
 
-- The game runs at about **68 fps** on Quest 3. Optimization is still in progress.
-- There is **no VR settings menu** for now.
+- The game usually runs at about **66 fps** on Quest 3. Crowded or dark places can
+  drop well below that. Optimization is still in progress.
+- Manual reload works with the Plasma Cutter. With the other guns it may not
+  finish; click the right stick to reload them.
 
 **Planned:**
 
-- rework of how saves, the store and the workbench are used;
-- manual reload;
+- manual reload for every gun;
 - more testing of zero gravity, and of the whole game through to the end. So far
   only Chapter 1 has been played.
 
@@ -71,7 +72,8 @@ use the copies inside the release zip.
 
 **Updating:** extract the new release and run the installer again (or repeat
 the manual steps below). Do not uninstall the old app first, because that
-deletes the game data and your saves.
+deletes the game data and your saves. The installer keeps your VR settings and
+adds only the ones that are new.
 
 **Voice language:** the voices are whatever is in your `audiostreams` folder.
 To change them, copy that folder from a game installed in another language.
@@ -86,7 +88,7 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-0.1.4/DeadSpaceVR-0.1.4"   # extracted release folder
+ZIP="$HOME/Downloads/DeadSpaceVR-0.1.5/DeadSpaceVR-0.1.5"   # extracted release folder
 GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
@@ -124,7 +126,9 @@ FOLDERS="audiostreams frontend frontend_global_assets global_assets loading_scre
    adb push --sync "$ZIP/files/shadercache" "$FILES/"
    SETTINGS="$DRIVE/users/chort/AppData/Local/Electronic Arts/Dead Space/settings.txt"
    adb shell "[ -f '$SETTINGS' ]" || adb push "$ZIP/files/settings.txt" "$SETTINGS"
-   adb shell "[ -f $FILES/ds1_vr_settings.ini ]" || adb push "$ZIP/files/ds1_vr_settings.ini" "$FILES/ds1_vr_settings.ini"
+   adb push "$ZIP/files/ds1_vr_settings.ini" /data/local/tmp/ds1-settings.ini
+   adb push "$ZIP/files/merge-settings.sh" /data/local/tmp/ds1-merge.sh
+   adb shell "sh /data/local/tmp/ds1-merge.sh /data/local/tmp/ds1-settings.ini $FILES/ds1_vr_settings.ini"
    for f in quest-caps.json engine.env source_mode; do adb push "$ZIP/files/$f" "$FILES/$f"; done
    ```
 
@@ -144,10 +148,10 @@ Do not copy `Dead Space.exe`, `scripts` or `movies` from the Steam folder.
 | **Grip** (hold) | Aim |
 | **Trigger** while aiming | Fire |
 | **B** while aiming | Alternate fire |
-| **Trigger** (hold) without aiming | Weapon picker: point at a weapon, then let go |
+| **Trigger** (hold) without aiming | Weapon picker: move your hand towards a weapon, then let go |
 | **A** | Use: doors, items, stations |
 | **Stick** left or right | Turn |
-| **Stick click** | Reload |
+| **Stick click** | Reload without the hand movements |
 
 ### Left controller
 
@@ -156,11 +160,11 @@ Do not copy `Dead Space.exe`, `scripts` or `movies` from the Steam folder.
 | **Stick** | Walk |
 | **Stick click** while walking | Run until you let the stick go |
 | **Trigger** | Stasis: hold to aim it, let go to fire |
-| **Grip** (hold) | Kinesis: pick up an object. Let go to drop it |
+| **Grip** (hold) | Kinesis: pick up an object. Let go to drop it. You can shoot while you hold it |
 | **Trigger** while holding an object | Throw it |
 | **Grip** near the gun | Hold the gun with two hands |
 | **X** (hold) | Show the way to the objective |
-| **Y** | Map |
+| **Y** | Stomp |
 | **Menu button** (tap) | Pause |
 
 Press **both sticks** together to pause.
@@ -168,16 +172,31 @@ Press **both sticks** together to pause.
 ### Things you do with your hands
 
 - **Inventory:** put your left hand next to the left side of your head and
-  squeeze the grip. Do it again to close. It does not open while you aim.
-- **Melee:** swing either hand.
-- **Stomp:** look down and push both hands down fast together.
+  squeeze the grip. Do it again to close. The map is in the inventory. You can
+  walk, turn, aim and shoot while it is open.
+- **Health, stasis and air packs** hang at your hips if you carry any. Reach for
+  one with your left hand until it turns cyan, hold the grip to take it, and pull
+  the left trigger to use it. Let go of the grip to put it back.
+- **Manual reload:** squeeze the left grip at the magazine, pull it down and let
+  go. Squeeze at your left hip to take a new one, bring it up to the gun and let
+  go. Then squeeze on top of the gun, push forward and let go.
+- **Punch:** swing either hand. One punch can follow another straight away.
+- **Stomp:** press Y, or look down and push both hands down fast together.
 - **Grabbed by an enemy:** shake both controllers.
-- **Doors, saves, shops and benches:** touch them with your hand, or press A.
+- **Doors and items:** touch them with your hand, or press A.
+- **Save stations, shops and workbenches** open when you walk up with the gun
+  lowered, and close when you walk away. The game does not pause.
 - **Menus:** point the beam from your hand and pull the trigger. In flat menus,
   A selects and B or X goes back.
 - **Health and stasis:** shown on your wrist and hand.
 - **Zero gravity:** aim at a surface and pull the left trigger to jump to it.
 - **Mounted cannon:** move your hand to aim and pull the trigger. No grip needed.
+
+### VR settings
+
+Open **Options > VR Settings** in the main menu or the pause menu: snap or smooth
+turning, seated play, arm view, eye height, hip packs, manual reload, gestures,
+stations and calibration of the hands, gauges, inventory and packs.
 
 ## If something goes wrong
 

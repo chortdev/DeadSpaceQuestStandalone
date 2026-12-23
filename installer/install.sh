@@ -36,7 +36,7 @@ find_game() {
 
 # Files of the release zip sit in files/ next to this script.
 data=$here/files
-for f in DeadSpaceVR.apk engine.env source_mode quest-caps.json settings.txt ds1_vr_settings.ini shadercache; do
+for f in DeadSpaceVR.apk engine.env source_mode quest-caps.json settings.txt ds1_vr_settings.ini merge-settings.sh shadercache; do
     [ -e "$data/$f" ] || die "files/$f is missing. Extract the whole zip again."
 done
 command -v adb >/dev/null || die 'adb not found. Install it (macOS: brew install android-platform-tools; Debian/Ubuntu: sudo apt install adb).'
@@ -99,8 +99,10 @@ q push --sync "$data/shadercache" "$files/"
 settings="$user/AppData/Local/Electronic Arts/Dead Space/settings.txt"
 q shell "[ -f '$settings' ]" || q push "$data/settings.txt" "$settings"
 
-# Calibration of the wrist gauges, hands and inventory. An existing file is the player's own.
-q shell "[ -f $files/ds1_vr_settings.ini ]" || q push "$data/ds1_vr_settings.ini" "$files/ds1_vr_settings.ini"
+# VR settings and calibration. What is already in the player's file stays; only missing lines are added.
+q push "$data/ds1_vr_settings.ini" /data/local/tmp/ds1-settings.ini
+q push "$data/merge-settings.sh" /data/local/tmp/ds1-merge.sh
+q shell "sh /data/local/tmp/ds1-merge.sh /data/local/tmp/ds1-settings.ini $files/ds1_vr_settings.ini"
 
 echo 'Checking the copy...'
 for d in "${folders[@]}"; do

@@ -64,7 +64,7 @@ function Wait-Quest {
 }
 
 try {
-    foreach ($f in 'DeadSpaceVR.apk', 'engine.env', 'source_mode', 'quest-caps.json', 'settings.txt', 'ds1_vr_settings.ini', 'shadercache') {
+    foreach ($f in 'DeadSpaceVR.apk', 'engine.env', 'source_mode', 'quest-caps.json', 'settings.txt', 'ds1_vr_settings.ini', 'merge-settings.sh', 'shadercache') {
         if (-not (Test-Path -LiteralPath "$PSScriptRoot\$f")) { throw "files\$f is missing. Extract the whole zip again." }
     }
     New-Item -ItemType Directory -Force $Work | Out-Null
@@ -126,8 +126,10 @@ try {
     $settings = "$User/AppData/Local/Electronic Arts/Dead Space/settings.txt"
     if (-not (QuestHas "[ -f '$settings' ]")) { Quest push "$PSScriptRoot\settings.txt" $settings }
 
-    # Calibration of the wrist gauges, hands and inventory. An existing file is the player's own.
-    if (-not (QuestHas "[ -f $Files/ds1_vr_settings.ini ]")) { Quest push "$PSScriptRoot\ds1_vr_settings.ini" "$Files/ds1_vr_settings.ini" }
+    # VR settings and calibration. What is already in the player's file stays; only missing lines are added.
+    Quest push "$PSScriptRoot\ds1_vr_settings.ini" '/data/local/tmp/ds1-settings.ini'
+    Quest push "$PSScriptRoot\merge-settings.sh" '/data/local/tmp/ds1-merge.sh'
+    Quest shell "sh /data/local/tmp/ds1-merge.sh /data/local/tmp/ds1-settings.ini $Files/ds1_vr_settings.ini"
 
     Write-Host 'Checking the copy...'
     foreach ($d in $Folders) {
