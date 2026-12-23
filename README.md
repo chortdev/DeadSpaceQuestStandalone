@@ -1,4 +1,5 @@
 # Dead Space VR for Meta Quest 3
+# **BETA**
 
 Play **Dead Space (2008)** in first-person VR, running on the headset itself.
 No PC is needed while playing.
