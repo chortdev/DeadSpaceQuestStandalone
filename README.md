@@ -88,7 +88,7 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-0.1.5/DeadSpaceVR-0.1.5"   # extracted release folder
+ZIP="$HOME/Downloads/DeadSpaceVR-0.1.6/DeadSpaceVR-0.1.6"   # extracted release folder
 GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
@@ -148,7 +148,7 @@ Do not copy `Dead Space.exe`, `scripts` or `movies` from the Steam folder.
 | **Grip** (hold) | Aim |
 | **Trigger** while aiming | Fire |
 | **B** while aiming | Alternate fire |
-| **Trigger** (hold) without aiming | Weapon picker: move your hand towards a weapon, then let go |
+| **Trigger** (hold) without aiming | Weapon cross: move your hand towards a weapon, then let go. Works while you hold an object with kinesis |
 | **A** | Use: doors, items, stations |
 | **Stick** left or right | Turn |
 | **Stick click** | Reload without the hand movements |
@@ -172,8 +172,9 @@ Press **both sticks** together to pause.
 ### Things you do with your hands
 
 - **Inventory:** put your left hand next to the left side of your head and
-  squeeze the grip. Do it again to close. The map is in the inventory. You can
-  walk, turn, aim and shoot while it is open.
+  squeeze the grip. Do it again to close. Point the beam at the tabs to open the
+  map, the mission log and the database. You can walk, turn, aim and shoot while
+  it is open.
 - **Health, stasis and air packs** hang at your hips if you carry any. Reach for
   one with your left hand until it turns cyan, hold the grip to take it, and pull
   the left trigger to use it. Let go of the grip to put it back.
@@ -183,6 +184,8 @@ Press **both sticks** together to pause.
 - **Punch:** swing either hand. One punch can follow another straight away.
 - **Stomp:** press Y, or look down and push both hands down fast together.
 - **Grabbed by an enemy:** shake both controllers.
+- **Dragged by a tentacle:** hold the right grip to aim, move the gun with the right
+  stick, shoot with the right trigger. The left stick changes the weapon.
 - **Doors and items:** touch them with your hand, or press A.
 - **Save stations, shops and workbenches** open when you walk up with the gun
   lowered, and close when you walk away. The game does not pause.
