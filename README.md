@@ -88,7 +88,7 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-0.1.6/DeadSpaceVR-0.1.6"   # extracted release folder
+ZIP="$HOME/Downloads/DeadSpaceVR-0.1.7/DeadSpaceVR-0.1.7"   # extracted release folder
 GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
@@ -175,8 +175,8 @@ Press **both sticks** together to pause.
   squeeze the grip. Do it again to close. Point the beam at the tabs to open the
   map, the mission log and the database. You can walk, turn, aim and shoot while
   it is open.
-- **Health, stasis and air packs** hang at your hips if you carry any. Reach for
-  one with your left hand until it turns cyan, hold the grip to take it, and pull
+- **Health, stasis and air packs** hang at your hips if you carry any. Touch
+  one with the fingers of your left hand until it turns cyan, hold the grip to take it, and pull
   the left trigger to use it. Let go of the grip to put it back.
 - **Manual reload:** squeeze the left grip at the magazine, pull it down and let
   go. Squeeze at your left hip to take a new one, bring it up to the gun and let
