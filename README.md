@@ -18,8 +18,8 @@ game's source code.
 ## Current state
 
 - **Real stereo 3D:** each eye gets its own picture.
-- The game runs at **72 fps** most of the time on Quest 3. Crowded or dark places
-  can still drop to 50-60. Optimization is still in progress.
+- The game usually runs at **60-72 fps** on Quest 3. Crowded or dark places can
+  still drop to about 50. Optimization is still in progress.
 - Every gun has its own manual reload. If one does not finish, click the right
   stick to reload.
 
