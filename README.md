@@ -17,14 +17,14 @@ game's source code.
 
 ## Current state
 
-- The game usually runs at about **66 fps** on Quest 3. Crowded or dark places can
-  drop well below that. Optimization is still in progress.
-- Manual reload works with the Plasma Cutter. With the other guns it may not
-  finish; click the right stick to reload them.
+- **Real stereo 3D:** each eye gets its own picture.
+- The game runs at **72 fps** most of the time on Quest 3. Crowded or dark places
+  can still drop to 50-60. Optimization is still in progress.
+- Every gun has its own manual reload. If one does not finish, click the right
+  stick to reload.
 
 **Planned:**
 
-- manual reload for every gun;
 - more testing of zero gravity, and of the whole game through to the end. So far
   only Chapter 1 has been played.
 
@@ -88,7 +88,7 @@ or Git Bash).
 Set the paths once:
 
 ```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-0.1.7/DeadSpaceVR-0.1.7"   # extracted release folder
+ZIP="$HOME/Downloads/DeadSpaceVR-1.0.0/DeadSpaceVR-1.0.0"   # extracted release folder
 GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
 FILES=/sdcard/Android/data/com.ds1vr.xr/files
 DRIVE=$FILES/prefix/drive_c
@@ -178,9 +178,17 @@ Press **both sticks** together to pause.
 - **Health, stasis and air packs** hang at your hips if you carry any. Touch
   one with the fingers of your left hand until it turns cyan, hold the grip to take it, and pull
   the left trigger to use it. Let go of the grip to put it back.
-- **Manual reload:** squeeze the left grip at the magazine, pull it down and let
-  go. Squeeze at your left hip to take a new one, bring it up to the gun and let
-  go. Then squeeze on top of the gun, push forward and let go.
+- **Manual reload** (all with the left grip, new magazines are at your left hip):
+  - **Plasma Cutter, Line Gun, Flamethrower:** take the glowing magazine, pull it
+    out and let go. Take a new one at the hip and push it in.
+  - **Pulse Rifle:** flick the gun down hard, or pull the magazine out by hand.
+    Then put a new one into the part that hangs down.
+  - **Ripper:** pull the guard back, take a new blade at the hip, bring it to the
+    gun, then close the guard.
+  - **Contact Beam:** take the front frame, pull it back a little, push it far
+    forward and bring it back.
+  - **Force Gun:** pump it. Hold the gun with your left hand, pull back and push
+    forward. It needs one pump after every shot.
 - **Punch:** swing either hand. One punch can follow another straight away.
 - **Stomp:** press Y, or look down and push both hands down fast together.
 - **Grabbed by an enemy:** shake both controllers.
