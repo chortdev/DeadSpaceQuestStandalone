@@ -26,118 +26,93 @@ game's source code.
 **Planned:**
 
 - more testing of zero gravity, and of the whole game through to the end. So far
-  only Chapter 1 has been played.
+  only the first chapters have been played.
 
 The intro and other video files are not used.
 
 ## What you need
 
-- Meta Quest 3 with [developer mode](https://developers.meta.com/horizon/documentation/native/android/mobile-device-setup/)
-  turned on. Other headsets have not been tested.
-- A PC with a USB cable. There are installers for Windows (downloads adb if it
-  is missing) Linux and macOS
-  (both need `adb` installed: `sudo apt install adb`, or on a Mac
-  `brew install android-platform-tools`).
-- Your own Steam copy of Dead Space (2008). Only its DATA folders are copied;
-  the game program is included in the app.
-- About 9 GB of free space on the headset for the whole game.
+- A headset with [developer mode](https://developers.meta.com/horizon/documentation/native/android/mobile-device-setup/)
+  turned on:
+
+  | Headset | State |
+  |---|---|
+  | **Quest 3** | Tested |
+  | **Quest 2** | Version 1.0.0 crashed at launch. 1.1.0 has a fix, but nobody has confirmed it on a real Quest 2 yet |
+  | **Pico 4** | Support is included, but it was never tried on a real one |
+
+  It is the same APK for all of them.
+- Your own Steam copy of Dead Space (2008), installed on a PC. Only its data
+  folders are copied; the game program is included in the app.
+- A USB cable.
+- Free space on the headset: about 7 GB if you use the PC script, about 14 GB if
+  you choose the game folder in the headset (you can delete your copy afterwards).
 
 ## Install
 
-Each release is one zip file with the app, the settings and the installer.
-The installer scripts are also in [`installer/`](installer/) for reference;
-use the copies inside the release zip.
+Everything except your game files is inside one file, `DeadSpaceVR.apk`. There
+are two ways to install it. Both end with the same game.
 
-1. Download the release zip and extract it on your PC.
+### Way 1: choose the game in the headset (no script, no adb)
 
-2. Connect the Quest 3 by USB, turn it on, and allow USB debugging inside the
+1. Download **`DeadSpaceVR.apk`** from the [Releases page](../../releases) and
+   install it with [SideQuest](https://sidequestvr.com/) or any other tool that
+   installs APK files.
+2. Connect the headset to the PC and copy your whole **`Dead Space`** game folder
+   (the one with `global_assets` in it) to the headset, for example into
+   `Download`. An `.iso` file with that folder inside works too.
+
+   To find the folder in Steam: right-click the game, then
+   **Manage > Browse local files**.
+3. In the headset open **Library > Unknown Sources > Dead Space VR**. A window
+   opens. Press **Choose the game folder** or **Choose an .iso file** and pick
+   what you copied.
+4. Keep the headset on while it copies. When it says that everything is ready,
+   press **Start the game**. You can delete the folder or the `.iso` from
+   `Download` now.
+
+If the copy is interrupted, open the app and choose the folder again. It
+continues where it stopped.
+
+An image of the original **install disc** does not work: the game on it is still
+packed. Install the game on a PC first and copy the installed folder.
+
+### Way 2: a PC script copies the game
+
+1. Download **`DeadSpaceVR-1.1.0.zip`** from the [Releases page](../../releases)
+   and extract it.
+2. Connect the headset by USB, turn it on, and allow USB debugging inside the
    headset.
+3. Run the script. It finds your Steam copy, installs the app and copies the game
+   (about 7 GB, this takes a while).
 
-3. Double-click `install.bat`. It finds your Steam copy, installs the app and
-   copies the game data (about 9 GB, this takes a while).
+   - **Windows:** double-click `install.bat`. It downloads adb from Google if you
+     do not have it.
+   - **Linux:** `sudo apt install adb`, then `bash install.command`.
+   - **macOS:** needs `adb` (`brew install android-platform-tools`). Right-click
+     `install.command` and choose Open. If macOS blocks it, allow it in
+     **System Settings > Privacy & Security**, then open it again. If you cannot
+     install adb, use way 1.
 
-   **Another edition (untested):** copy `install.bat` and the `files` folder into the
-   game folder (the one with `global_assets`), then run `install.bat` there.
+   **The game is not found?** Put the script and `DeadSpaceVR.apk` into the
+   `Dead Space` game folder and run the script there.
+4. In the headset open **Library > Unknown Sources > Dead Space VR**.
 
-   **Linux:** run `./install.sh` in the extracted folder instead. If it does not
-   find the game, run `./install.sh "/path/to/Dead Space"`.
+You can run the script again at any time. It continues an interrupted copy and
+never deletes saves. The scripts are also in [`installer/`](installer/) for
+reference.
 
-   **macOS:** right-click `install.command` and choose Open (a double-click works
-   after that). If it does not find the game, drag the game folder into the
-   window. Or run `bash install.sh "/path/to/Dead Space"` in Terminal. Not yet
-   tried on a real Mac.
+The first start is slower than later ones.
 
-4. In the headset open **Library > Unknown Sources > Dead Space VR**. The first
-   start is slower than later ones.
+### Updating
 
-**Updating:** extract the new release and run the installer again (or repeat
-the manual steps below). Do not uninstall the old app first, because that
-deletes the game data and your saves. The installer keeps your VR settings and
-adds only the ones that are new.
+Install the new `DeadSpaceVR.apk` over the old one. That is all: the game files,
+your saves and your VR settings stay. **Do not uninstall the old app first**,
+because that deletes the game files and your saves.
 
-**Voice language:** the voices are whatever is in your `audiostreams` folder.
-To change them, copy that folder from a game installed in another language.
-
-## Manual install with adb
-
-The installer runs these steps for you. Use this route if you prefer your own
-`adb` commands or are not on Windows. It needs `adb` in `PATH`, a USB cable and
-the extracted release zip. The commands below are for bash (Linux, macOS, WSL
-or Git Bash).
-
-Set the paths once:
-
-```bash
-ZIP="$HOME/Downloads/DeadSpaceVR-1.0.0/DeadSpaceVR-1.0.0"   # extracted release folder
-GAME="$HOME/.steam/steam/steamapps/common/Dead Space"    # your game folder
-FILES=/sdcard/Android/data/com.ds1vr.xr/files
-DRIVE=$FILES/prefix/drive_c
-FOLDERS="audiostreams frontend frontend_global_assets global_assets loading_screen text text_assets ch01_flt ch02_med ch03_eng ch04_brg ch05_med ch06_hyd ch07_min ch08_brg ch09_mil ch10_crw ch11_flt ch12_col"
-```
-
-1. Install the app and let it create its folder on the headset:
-
-   ```bash
-   adb install -r "$ZIP/files/DeadSpaceVR.apk"
-   adb shell am start -n com.ds1vr.xr/android.app.NativeActivity
-   adb shell 'until [ -d /sdcard/Android/data/com.ds1vr.xr/files ]; do sleep 1; done'
-   adb shell am force-stop com.ds1vr.xr
-   ```
-
-2. Create the folder tree on the headset. This is required on a clean install:
-   `adb push` cannot create folders inside `Android/data` itself.
-
-   ```bash
-   {
-     printf "mkdir -p '%s'\n" "$DRIVE" "$FILES/shadercache" \
-       "$DRIVE/users/chort/Documents/Electronic Arts/Dead Space" \
-       "$DRIVE/users/chort/AppData/Local/Electronic Arts/Dead Space" \
-       "$DRIVE/users/chort/AppData/Roaming"
-     (cd "$GAME" && find $FOLDERS -type d | while IFS= read -r d; do
-       printf "mkdir -p '%s/%s'\n" "$DRIVE" "$d"
-     done)
-   } | adb shell sh
-   ```
-
-3. Copy the game DATA folders and the settings from the release zip:
-
-   ```bash
-   for d in $FOLDERS; do adb push --sync "$GAME/$d" "$DRIVE/"; done
-   adb push --sync "$ZIP/files/shadercache" "$FILES/"
-   SETTINGS="$DRIVE/users/chort/AppData/Local/Electronic Arts/Dead Space/settings.txt"
-   adb shell "[ -f '$SETTINGS' ]" || adb push "$ZIP/files/settings.txt" "$SETTINGS"
-   adb push "$ZIP/files/ds1_vr_settings.ini" /data/local/tmp/ds1-settings.ini
-   adb push "$ZIP/files/merge-settings.sh" /data/local/tmp/ds1-merge.sh
-   adb shell "sh /data/local/tmp/ds1-merge.sh /data/local/tmp/ds1-settings.ini $FILES/ds1_vr_settings.ini"
-   for f in quest-caps.json engine.env source_mode; do adb push "$ZIP/files/$f" "$FILES/$f"; done
-   ```
-
-4. Start the app from **Library > Unknown Sources > Dead Space VR**.
-
-The game program is inside the APK (`assets/guest-exe.bin`). On the first live
-start the app extracts it to `files/Dead Space.steam-unwrapped.exe`
-(SHA-256 `8825a2f081edf27673a5162b1833d43f4528d6faee2f6140b6b47daf54d18327`).
-Do not copy `Dead Space.exe`, `scripts` or `movies` from the Steam folder.
+**Voice language:** the voices are whatever is in the `audiostreams` folder of
+your game. To change them, run the PC script with a game installed in another
+language.
 
 ## Controls
 
@@ -191,7 +166,8 @@ Press **both sticks** together to pause.
     forward. It needs one pump after every shot.
 - **Punch:** swing either hand. One punch can follow another straight away.
 - **Stomp:** press Y, or look down and push both hands down fast together.
-- **Grabbed by an enemy:** shake both controllers.
+- **Grabbed by an enemy, or covered by the small ones:** shake both controllers, or
+  press **A** again and again.
 - **Dragged by a tentacle:** hold the right grip to aim, move the gun with the right
   stick, shoot with the right trigger. The left stick changes the weapon.
 - **Doors and items:** touch them with your hand, or press A.
@@ -209,15 +185,25 @@ Open **Options > VR Settings** in the main menu or the pause menu: snap or smoot
 turning, seated play, arm view, eye height, hip packs, manual reload, gestures,
 stations and calibration of the hands, gauges, inventory and packs.
 
+- **Cheats:** infinite health, maximum gun damage, infinite ammo. All are off
+  until you turn them on.
+- **Send logs:** sends a report about a problem, see below.
+
 ## If something goes wrong
 
-- **You see a Dead Space menu that does not react:** `source_mode` or
-  `engine.env` is missing. Run `install.bat` again, or repeat manual step 3.
-- **The game does not start:** check that the DATA folders from your Steam copy
-  are directly inside `drive_c` on the headset, then run `install.bat` again.
-  You do not need to copy `Dead Space.exe`; the game program is already in the
-  app.
-- **Manual `adb push` fails with `remote secure_mkdirs failed`:** run manual
-  step 2 before step 3 so all folders already exist on the headset.
-- **Reporting a problem:** open an issue and say what you were doing. Attach
-  `engine.log` and `ds1xr.log` from the app's folder.
+- **After a crash** the next start asks whether to send the log. Press **A** to
+  send it or **B** to skip. You can also send it at any time from
+  **Options > VR Settings > Send logs**. You get a report number: write it in the
+  [issue](../../issues) together with what you were doing.
+
+  Nothing is sent unless you press A. What is sent: the game logs, crash details,
+  VR settings, headset model, and the system and game version. Reports are
+  deleted after 30 days.
+- **The app asks for the game folder again:** the copy did not finish. Choose the
+  folder again, or run the PC script again. It continues where it stopped.
+- **"This is not the Dead Space folder" or "not a complete Dead Space folder":**
+  choose the folder that has `global_assets` and `ch01_flt` directly inside it.
+  In Steam, check the files with **Properties > Installed Files > Verify**.
+- **The title picture stays and nothing happens:** close the app and open it
+  again.
+- **The headset has no file picker, or it does not open:** use the PC script.
