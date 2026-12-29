@@ -22,7 +22,7 @@ $Files = "/sdcard/Android/data/$Pkg/files"
 $Drive = "$Files/prefix/drive_c"
 $Mark  = "$Files/setup_unfinished"    # the app asks for the game folder while it exists
 $AdbUrl = 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip'
-$Folders = 'audiostreams frontend frontend_global_assets global_assets loading_screen text text_assets ch01_flt ch02_med ch03_eng ch04_brg ch05_med ch06_hyd ch07_min ch08_brg ch09_mil ch10_crw ch11_flt ch12_col' -split ' '
+$Folders = 'audiostreams frontend frontend_global_assets global_assets loading_screen movies text text_assets ch01_flt ch02_med ch03_eng ch04_brg ch05_med ch06_hyd ch07_min ch08_brg ch09_mil ch10_crw ch11_flt ch12_col' -split ' '
 $Work = Join-Path $env:LOCALAPPDATA 'DeadSpaceVR-setup'
 
 function Step($text) { Write-Host "`n== $text" -ForegroundColor Cyan }
@@ -76,6 +76,12 @@ try {
 
     Step '1/4 Finding your game'
     $Game = Find-Game
+    # Some players delete the movies to skip them; the game runs without.
+    $movies = if (-not (Test-Path -LiteralPath "$Game\movies" -PathType Container)) { 'n' }
+              elseif ($env:DS1VR_MOVIES) { $env:DS1VR_MOVIES }
+              elseif ($env:DS1VR_NOPAUSE) { 'y' }
+              else { Read-Host 'Copy the movies too: video logs and intro, 0.8 GB (optional)? [Y/n]' }
+    if ($movies -like 'n*') { $Folders = $Folders -ne 'movies' }
     $missing = $Folders | Where-Object { -not (Test-Path -LiteralPath "$Game\$_" -PathType Container) }
     if ($missing) { throw "Not a complete Dead Space folder: '$Game'. Missing: $($missing -join ', ')" }
     Write-Host $Game
@@ -119,6 +125,7 @@ try {
     # (remote secure_mkdirs fails), so create the whole tree first.
     $mkdirs = Join-Path $Work 'mkdirs.sh'
     $lines = @("touch $Mark", "mkdir -p '$Drive'")
+    if ($movies -like 'n*') { $lines += "touch $Files/setup_movies_asked" }  # the app does not ask again
     foreach ($d in $Folders) {
         $root = (Resolve-Path -LiteralPath "$Game\$d").ProviderPath
         $lines += "mkdir -p '$Drive/$d'"

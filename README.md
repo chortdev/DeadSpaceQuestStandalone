@@ -28,7 +28,8 @@ game's source code.
 - more testing of zero gravity, and of the whole game through to the end. So far
   only the first chapters have been played.
 
-The intro and other video files are not used.
+The video logs and the intro movie are optional: the setup asks whether to copy them
+(0.8 GB). The game runs without them.
 
 ## What you need
 
@@ -38,14 +39,14 @@ The intro and other video files are not used.
   | Headset | State |
   |---|---|
   | **Quest 3** | Tested |
-  | **Quest 2** | Version 1.0.0 crashed at launch. 1.1.0 has a fix, but nobody has confirmed it on a real Quest 2 yet |
+  | **Quest 2** | Version 1.0.0 crashed at launch. Since 1.1.0 there is a fix, but nobody has confirmed it on a real Quest 2 yet |
   | **Pico 4** | Support is included, but it was never tried on a real one |
 
   It is the same APK for all of them.
 - Your own Steam copy of Dead Space (2008), installed on a PC. Only its data
   folders are copied; the game program is included in the app.
 - A USB cable.
-- Free space on the headset: about 7 GB if you use the PC script, about 14 GB if
+- Free space on the headset: about 7 GB if you use the PC script, about 15 GB if
   you choose the game folder in the headset (you can delete your copy afterwards).
 
 ## Install
@@ -79,7 +80,7 @@ packed. Install the game on a PC first and copy the installed folder.
 
 ### Way 2: a PC script copies the game
 
-1. Download **`DeadSpaceVR-1.1.0.zip`** from the [Releases page](../../releases)
+1. Download **`DeadSpaceVR-1.2.0.zip`** from the [Releases page](../../releases)
    and extract it.
 2. Connect the headset by USB, turn it on, and allow USB debugging inside the
    headset.
@@ -88,11 +89,11 @@ packed. Install the game on a PC first and copy the installed folder.
 
    - **Windows:** double-click `install.bat`. It downloads adb from Google if you
      do not have it.
-   - **Linux:** `sudo apt install adb`, then `bash install.command`.
-   - **macOS:** needs `adb` (`brew install android-platform-tools`). Right-click
-     `install.command` and choose Open. If macOS blocks it, allow it in
-     **System Settings > Privacy & Security**, then open it again. If you cannot
-     install adb, use way 1.
+   - **Linux:** `bash install.command`. It downloads adb from Google if you do not
+     have it.
+   - **macOS:** right-click `install.command` and choose Open. It downloads adb from
+     Google if you do not have it. If macOS blocks the script, allow it in
+     **System Settings > Privacy & Security**, then open it again.
 
    **The game is not found?** Put the script and `DeadSpaceVR.apk` into the
    `Dead Space` game folder and run the script there.
@@ -110,9 +111,15 @@ Install the new `DeadSpaceVR.apk` over the old one. That is all: the game files,
 your saves and your VR settings stay. **Do not uninstall the old app first**,
 because that deletes the game files and your saves.
 
-**Voice language:** the voices are whatever is in the `audiostreams` folder of
-your game. To change them, run the PC script with a game installed in another
-language.
+Versions before 1.2.0 did not copy the movies. After the update the app offers them
+once; choose **Start the game** to play without them.
+
+### Languages
+
+**Options > VR Settings** has **Text language** and **Voice language**. They offer the
+languages that your copy of the game has, and change at the next start. To get another
+voice language, run the PC script with a game installed in that language. Subtitles are
+switched on in the game's own **Options > Audio**.
 
 ## Controls
 
@@ -168,8 +175,11 @@ Press **both sticks** together to pause.
 - **Stomp:** press Y, or look down and push both hands down fast together.
 - **Grabbed by an enemy, or covered by the small ones:** shake both controllers, or
   press **A** again and again.
-- **Dragged by a tentacle:** hold the right grip to aim, move the gun with the right
-  stick, shoot with the right trigger. The left stick changes the weapon.
+- **Dragged by a tentacle:** the gun stays in your hand. Hold the right grip to aim, and
+  shoot with the right trigger. The Plasma Cutter fires once for each pull. To change the
+  gun, let go of the grip and use the weapon cross as always.
+- **Lifts with several floors:** at the open panel push the right stick up or down to
+  choose the floor, then press **A**.
 - **Doors and items:** touch them with your hand, or press A.
 - **Save stations, shops and workbenches** open when you walk up with the gun
   lowered, and close when you walk away. The game does not pause.
@@ -185,8 +195,9 @@ Open **Options > VR Settings** in the main menu or the pause menu: snap or smoot
 turning, seated play, arm view, eye height, hip packs, manual reload, gestures,
 stations and calibration of the hands, gauges, inventory and packs.
 
-- **Cheats:** infinite health, maximum gun damage, infinite ammo. All are off
-  until you turn them on.
+- **Cheats:** infinite health, ammo, stasis, oxygen, credits and power nodes, maximum gun
+  damage, 25 inventory slots, enemies ignore you. All are off until you turn them on.
+  Credits and power nodes you got this way stay in your save.
 - **Send logs:** sends a report about a problem, see below.
 
 ## If something goes wrong

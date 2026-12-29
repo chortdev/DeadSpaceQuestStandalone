@@ -10,7 +10,7 @@ pkg=com.ds1vr.xr
 files=/sdcard/Android/data/$pkg/files
 drive=$files/prefix/drive_c
 mark=$files/setup_unfinished    # the app asks for the game folder while it exists
-folders=(audiostreams frontend frontend_global_assets global_assets loading_screen text text_assets
+folders=(audiostreams frontend frontend_global_assets global_assets loading_screen movies text text_assets
          ch01_flt ch02_med ch03_eng ch04_brg ch05_med ch06_hyd ch07_min ch08_brg ch09_mil ch10_crw ch11_flt ch12_col)
 here=$(cd "$(dirname "$0")" && pwd)
 
@@ -32,10 +32,34 @@ find_game() {
     return 1
 }
 
-command -v adb >/dev/null || die 'adb not found. Install it (macOS: brew install android-platform-tools; Debian/Ubuntu: sudo apt install adb).'
+# No package manager needed: Google's own build, kept for the next run.
+find_adb() {
+    local work=${XDG_CACHE_HOME:-$HOME/.cache}/DeadSpaceVR-setup os=linux
+    command -v adb >/dev/null && return
+    [ "$(uname -s)" = Darwin ] && os=darwin
+    if [ ! -x "$work/platform-tools/adb" ]; then
+        # The Linux build is for x86 only.
+        [ "$os" = darwin ] || [ "$(uname -m)" = x86_64 ] || die 'adb not found. Install it with your package manager.'
+        echo 'Downloading adb from Google...'
+        mkdir -p "$work"
+        curl -fL --progress-bar -o "$work/adb.zip" \
+            "https://dl.google.com/android/repository/platform-tools-latest-$os.zip" ||
+            die 'adb could not be downloaded. Check the internet connection and run this again.'
+        unzip -qo "$work/adb.zip" -d "$work" || die "adb could not be unpacked into $work."
+        rm -f "$work/adb.zip"
+    fi
+    PATH=$work/platform-tools:$PATH
+}
+find_adb
 
 step '1/4 Finding your game'
 game=$(find_game) || die 'Game not found. Put this file into the "Dead Space" game folder and run it there.'
+# Some players delete the movies to skip them; the game runs without.
+movies=y
+if [ ! -d "$game/movies" ]; then movies=n
+elif [ -n "${DS1VR_MOVIES:-}" ]; then movies=$DS1VR_MOVIES
+elif [ -t 0 ]; then read -rp 'Copy the movies too: video logs and intro, 0.8 GB (optional)? [Y/n] ' movies; fi
+case $movies in [Nn]*) movies=n; folders=($(printf '%s\n' "${folders[@]}" | grep -vx movies)) ;; esac
 for d in "${folders[@]}"; do
     [ -d "$game/$d" ] || die "Not a complete Dead Space folder: '$game'. Missing: $d"
 done
@@ -85,6 +109,7 @@ step "4/4 Copying the game: $((need_kb / 1048576)) GB, this takes a while"
 quote() { local s=${1//\'/\'\\\'\'}; printf "mkdir -p '%s'\n" "$s"; }
 {
     echo "touch $mark"
+    [ "$movies" != n ] || echo "touch $files/setup_movies_asked"  # the app does not ask again
     (cd "$game" && find "${folders[@]}" -type d) | while IFS= read -r d; do quote "$drive/$d"; done
 } | adb -s "$serial" shell sh
 for d in "${folders[@]}"; do q push --sync "$game/$d" "$drive/"; done
